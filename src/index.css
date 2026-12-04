@@ -1,0 +1,406 @@
+/* ---------- Design tokens ----------
+   Colours live in CSS variables. The [data-theme='dark'] block below overrides them,
+   so switching theme only changes the attribute set on <html> by SettingsContext. */
+:root {
+  --bg: #eef2f5;
+  --surface: #ffffff;
+  --ink: #14212b;
+  --muted: #55646f;
+  --line: #d3dce3;
+  --accent: #0b6b73;
+  --accent-ink: #ffffff;
+  --focus: #1b5fd1;
+  --error: #b3261e;
+  --success: #1b6b3a;
+  --radius: 10px;
+  --font: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0d1a22;
+  --surface: #15262f;
+  --ink: #e8f0f4;
+  --muted: #9db0bc;
+  --line: #2a3f4b;
+  --accent: #5fd0c4;
+  --accent-ink: #072126;
+  --focus: #8ab4ff;
+  --error: #ff8a80;
+  --success: #7ddc9c;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin: 0 0 0.5rem;
+}
+h2 {
+  font-size: 1.35rem;
+  margin: 2rem 0 0.75rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  z-index: 10;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.navbar__inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.navbar__brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.navbar__links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.navbar__link {
+  display: block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+.navbar__link:hover {
+  color: var(--ink);
+}
+.navbar__link.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- Page layout ---------- */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+.lead {
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0 0 1.5rem;
+}
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 680px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls > .field {
+    grid-column: 1 / -1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.field label,
+.segmented legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0;
+}
+
+select,
+input,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.75rem;
+  width: 100%;
+}
+textarea {
+  resize: vertical;
+}
+[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.segmented {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.segmented legend {
+  margin-bottom: 0.35rem;
+}
+.segmented__buttons {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.segmented__button {
+  flex: 1;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.segmented__button + .segmented__button {
+  border-left: 1px solid var(--line);
+}
+.segmented__button.is-selected {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- Buttons & notices ---------- */
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+.button--ghost {
+  background: transparent;
+  color: var(--accent);
+  margin-top: 1rem;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.notice {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin: 0 0 1rem;
+}
+.notice p {
+  margin: 0 0 0.75rem;
+}
+.notice--error {
+  border-color: var(--error);
+}
+.notice--error p {
+  color: var(--error);
+}
+.notice--success {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* ---------- Weather card ----------
+   data-sky on the card (set in WeatherCard.jsx) selects the gradient colours below.
+   Stat tiles use a dark translucent background to keep white text readable on any sky. */
+.weather-card {
+  --sky-from: #1f6fa8;
+  --sky-to: #4a9fd4;
+  color: #fff;
+  border-radius: 18px;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: linear-gradient(155deg, var(--sky-from), var(--sky-to));
+}
+.weather-card[data-sky='clear-night'] { --sky-from: #14233f; --sky-to: #2e4478; }
+.weather-card[data-sky='cloud'] { --sky-from: #43535f; --sky-to: #68798a; }
+.weather-card[data-sky='fog'] { --sky-from: #4b5963; --sky-to: #727f89; }
+.weather-card[data-sky='rain'] { --sky-from: #2b3f52; --sky-to: #4a6277; }
+.weather-card[data-sky='snow'] { --sky-from: #3f5f7a; --sky-to: #6b8ea8; }
+.weather-card[data-sky='storm'] { --sky-from: #29293f; --sky-to: #4b3d68; }
+
+.weather-card__header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.weather-card__country {
+  margin-left: 0.6rem;
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.9;
+}
+.weather-card__time {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+.weather-card__main {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+.weather-card__icon {
+  font-size: clamp(3.5rem, 12vw, 5.5rem);
+  line-height: 1;
+}
+.weather-card__temp {
+  margin: 0;
+  font-size: clamp(3.5rem, 12vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.weather-card__condition {
+  margin: 0.35rem 0 0;
+  font-size: 1.25rem;
+}
+.weather-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+.weather-card__stats > div {
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.9rem;
+}
+.weather-card__stats dt {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+.weather-card__stats dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+@media (max-width: 480px) {
+  .weather-card__stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- About ---------- */
+.stack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.stack-list li {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+.stack-list span {
+  color: var(--muted);
+}
+.steps {
+  max-width: 62ch;
+  padding-left: 1.25rem;
+}
+
+/* ---------- Contact ---------- */
+.contact-form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 520px;
+}
+.field__error {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
